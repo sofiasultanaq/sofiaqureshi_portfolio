@@ -100,16 +100,34 @@ small{color:#346856;font-size:12px}.rack{background:#f5e0ca;border-radius:20px;p
 @media(max-width:560px){.change{grid-template-columns:92px 1fr 54px;font-size:13px;gap:4px}.change strong{font-size:12px}.axishead,.axishead strong{font-size:11px}.prefkey{font-size:14px}.peak{grid-template-columns:62px 1fr 52px;font-size:14px}}
 </style>
 <main>
-<div class="intro"><div><small>Ergonomics · Individual lab · Two days</small><h1>Jar Usability Study</h1><i>When does a jar opener make things harder?</i></div>
-<div><p>I wanted to know whether using an OXO jar opener felt easier and whether the muscle activity in both arms told the same story.</p><p>The participant <b>preferred opening five of the eight jars by hand.</b> What made the other three different?</p></div></div>
-<section class="method" aria-labelledby="method-heading">
+<style>
+.projecttop{width:min(100%,1000px);margin:48px auto 36px}
+.projecttop small{font:700 12px monospace;text-transform:uppercase;letter-spacing:1.4px;color:#346856}
+.projecttop h1{font:normal clamp(48px,8vw,88px)/1.07 Georgia;letter-spacing:-.045em;margin:15px 0}
+.projecttop h1 i{color:#346856}
+.projecttop .lead{font:normal clamp(24px,3vw,31px)/1.28 Georgia;letter-spacing:-.02em;color:#346856;margin:10px 0;max-width:740px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0}
+.meta b{display:block;font:normal 21px Georgia;margin-top:5px}
+.menu{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 36px}
+.menu a{font:600 14px Arial;color:#214c42;border:1px solid #a2b8a9;padding:9px 14px;border-radius:22px;text-decoration:none}
+.menu a:hover,.menu a:focus{background:#214c42;color:white}
+.menu a:focus-visible{outline:3px solid #92431d;outline-offset:3px}
+.jump{scroll-margin-top:16px}
+section.case{border-top:1px solid #bcc5ba;padding:36px 0;max-width:1000px;margin:auto}
+.case h2{font-size:clamp(32px,3.4vw,44px);margin-top:0}
+.brief{max-width:1000px;margin:0 auto 36px}
+.brief p{max-width:740px;font-size:18px}
+@media(max-width:720px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta b{font-size:18px}.projecttop{margin-top:24px}.menu a{padding:9px 11px}}
+@media(max-width:380px){.projecttop h1{font-size:42px}}
+</style><div class="projecttop"><small>Ergonomics · Fall 2026</small><h1>Jar <i>Usability Study</i></h1><p class="lead">When does a jar opener make things harder?</p><div class="meta"><div><small>My role</small><b>Testing &amp; analysis</b></div><div><small>Course</small><b>ENP 114</b></div><div><small>Study</small><b>1 participant · 8 jars</b></div><div><small>Focus</small><b>Physical ergonomics</b></div></div><div class="menu" role="navigation" aria-label="Project sections"><a href="#methodology">Methodology</a><a href="#jars">Interactive shelf</a><a href="#findings">Key findings</a><a href="#learned">What I learned</a><a href="#next">What I’d test next</a></div></div><div class="brief"><p>I wanted to know whether using an OXO jar opener felt easier and whether the muscle activity in both arms told the same story.</p><p>The participant <b>preferred opening five of the eight jars by hand.</b> What made the other three different?</p></div>
+<section id="methodology" class="jump method" aria-labelledby="method-heading">
 <div><small>Methodology</small><h2 id="method-heading">How I tested the opener</h2>
 <p>I asked one participant to open eight jars by hand and with the OXO opener. For each jar, they rated effort and comfort on five-point scales and chose their preferred method.</p>
 <p>I used electromyography (EMG) to record muscle activity in both forearms as one hand held the jar steady and the other turned the lid. I compared the peak and average readings with the participant’s ratings.</p></div>
 <figure><video controls muted playsinline preload="metadata" aria-label="Jar opening trials with forearm sensors, by hand and with the OXO opener" aria-describedby="clip-caption" poster="jar/poster.jpg"><source type="video/mp4" src="jar/study.mp4"></video>
 <figcaption id="clip-caption">17 seconds · Silent video · The honey trial shows the sensors. Effort stayed at 3 out of 5 for marinara and fell from 4 to 1 for salsa with the opener.</figcaption></figure>
 </section>
-<div class="rack"><div><h2>Pick a jar</h2><p>Compare effort, comfort and muscle activity for each jar.</p></div><div id="shelf" role="group" aria-label="Choose a jar"></div></div>
+<div id="jars" class="jump rack"><div><h2>Pick a jar</h2><p>Compare effort, comfort and muscle activity for each jar.</p></div><div id="shelf" role="group" aria-label="Choose a jar"></div></div>
 <div id="result">
 <div><img id="photo" alt=""><div id="physical"></div></div>
 <div><div aria-live="polite" aria-atomic="true"><small id="choice"></small><h2 id="name"></h2><p id="note"></p></div><div id="ratings"></div><p class="hint">The participant rated each trial from 1 (low) to 5 (high).</p></div>
@@ -117,7 +135,7 @@ small{color:#346856;font-size:12px}.rack{background:#f5e0ca;border-radius:20px;p
 <div id="mode" role="group" aria-label="EMG measurement"><button aria-pressed="true">Peak</button><button aria-pressed="false">Mean</button></div>
 <div id="emg" aria-live="polite"></div><p class="hint">Values in millivolts (mV). The scale adjusts to the selected jar and measurement.</p></div>
 </div>
-<section class="findings" aria-labelledby="finding-title">
+<section id="findings" class="jump findings" aria-labelledby="finding-title">
 <small>Key findings</small><h2 id="finding-title">When did the opener help?</h2>
 <div class="prefkey"><span>By hand · 5 jars</span><span>OXO · 3 jars</span></div>
 <div class="split8" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="tool"></span><span class="tool"></span><span class="tool"></span></div>
@@ -128,10 +146,10 @@ small{color:#346856;font-size:12px}.rack{background:#f5e0ca;border-radius:20px;p
 <div class="chartnote"><small>Pizza sauce trial</small>
 <h3>Muscle activity fell in one arm, but so did comfort</h3>
 <p>Peak activity in the finger flexors of the arm holding the jar steady fell by about 80% with the opener.</p><h4>Peak EMG in the stabilizing arm (mV)</h4><div class="peak">By hand<span class="hand" style="width:83.65%"></span><strong>1.673</strong></div><div class="peak">OXO<span class="tool" style="width:16.900000000000002%"></span><strong>0.338</strong></div><h4>Comfort rating (out of 5)</h4><div class="peak">By hand<span class="hand" style="width:80.0%"></span><strong>4</strong></div><div class="peak">OXO<span class="tool" style="width:20.0%"></span><strong>1</strong></div><p>In the turning arm, peak activity in the muscles that straighten the fingers actually rose. Looking at both arms helped me understand why a single reading couldn’t tell me how the task felt.</p></div></div></section>
-<div class="story"><div><small>What I learned</small><h2>Before the first turn</h2>
+<div class="story"><div class="jump" id="learned"><small>What I learned</small><h2>Before the first turn</h2>
 <p>What surprised me most was how often she preferred opening jars by hand, especially after I saw how much the opener helped with the salsa jar.</p>
 <p>She told me she had to hold the opener in place just to get started. I’d been focused on how much effort it took to turn the lid. I hadn’t given nearly as much thought to what she had to do before she could even turn it.</p></div>
-<div><small>What I’d test next</small><h2>Would she still choose to open the tenth jar by hand?</h2>
+<div class="jump" id="next"><small>What I’d test next</small><h2>Would she still choose to open the tenth jar by hand?</h2>
 <p>Growing up in the Boston area, I got to know Italian families who gather once a year to make gallons of pasta sauce. That tradition got me wondering who opens the most jars in a day and whether tired hands might change which method someone prefers.</p>
 <p>I’d start by asking people from a range of backgrounds about their cooking routines. Then I’d recruit a larger group to open a series of jars by hand and another with the OXO, alternating which method people try first. I’d track how tired their hands feel and whether their preference changes as they go.</p>
 <p>If the people I interview often use jars with lids too wide for the OXO, I’d also test an opener with a wider grip.</p></div></div></main>
@@ -207,3 +225,4 @@ Array.from($('mode').children).forEach((b,i)=>{b.setAttribute('aria-pressed',mod
 render()
 </script>
 <footer><a href="index.html#work">All projects</a><a href="mailto:sofia.qureshi@tufts.edu">sofia.qureshi@tufts.edu</a><a href="https://www.linkedin.com/in/sofiasqureshi/">LinkedIn</a></footer></html>
+
