@@ -5,40 +5,205 @@
 <style>
 .card{display:flex;flex-direction:column;min-width:0}.card:hover{text-decoration:none}.card:hover h3{text-decoration:underline;text-underline-offset:5px}.card span{border-top:1px solid #bbc5bc;padding:14px 0;margin-top:auto;font-weight:bold;font-size:15px}.card span:after{content:"↗";float:right}.art{border-radius:14px;aspect-ratio:400/290;display:grid;place-items:center;margin-bottom:20px;overflow:hidden}.art img{width:96%;mix-blend-mode:multiply;object-fit:contain;max-height:100%}.card svg{flex:none}main{row-gap:46px}.bio,.case{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:5vw 0}.bio{grid-template-columns:2fr 3fr}.case h1,.bio h1{font-size:clamp(44px,5vw,78px)}.bio img,.case img,.more img{width:100%;border-radius:14px}.bio img{object-fit:cover;aspect-ratio:4/5;object-position:50% 40%}.bio a,.more a,footer a,.links a{text-decoration:underline;text-underline-offset:4px}.more{max-width:740px;margin:0 auto;padding:0 0 70px}.more p{font-size:19px;line-height:1.65}.more h2{margin-top:45px;font-size:34px}.more figure{margin:40px 0}.more figcaption{font-size:15px;color:#346856}.links{display:flex;gap:22px;flex-wrap:wrap}footer{flex-wrap:wrap;margin-top:36px}a:focus-visible{outline:3px solid #a44b31;outline-offset:5px}
 @media(max-width:800px){.case,.bio{display:flex;flex-direction:column;gap:24px;padding:38px 0}.bio img{width:min(100%,340px)}.case>div{width:100%}.card h3{margin-top:8px}.more h2{margin-top:28px}footer{gap:10px;font-size:13px}}
-</style><link rel="stylesheet" href="navigation.css"><script defer src="navigation.js"></script><header id=top><a href="index.html"><b>Sofia Qureshi</b></a><nav aria-label="Main"><a href="index.html#work">Overview</a><button type="button" aria-controls="project-list" aria-expanded="false" class="active">Projects</button><div id="project-list" hidden><a href="readable.html">Project Readable</a><a href="strideease.html">StrideEase</a><a href="jar-study.html" aria-current="page">Jar Usability Study</a><a href="crossing.html">Crossing at Tufts</a><a href="solidworks.html">Hungry Hungry Hippos</a></div><a href="about.html">About Me</a><a href="resume.html">Résumé</a></nav></header><section class=case><div><small>Ergonomics · Usability testing</small><h1>Jar Usability Study</h1><p>When does a jar opener make opening a lid harder?</p></div><div><svg viewBox="0 0 400 290" role="img" aria-label="A salsa jar and a peanut butter jar" style="background:#f4d7be">
-<ellipse cx="205" cy="243" rx="147" ry="13" fill="#dbb498"/>
-<g transform="rotate(-7 142 151)"><rect x="65" y="100" width="145" height="139" rx="29" fill="#b94929"/><rect x="75" y="83" width="125" height="37" rx="9" fill="#254e42"/><path d="M65 144h145v65H65Z" fill="#fff5da"/><circle cx="135" cy="178" r="22" fill="#db5432"/><path d="M135 162q-17 -25 -30 -9q9 15 30 9q24 3 26 -13q-15 -7 -26 13" fill="#3d7458"/></g>
-<g transform="rotate(6 253 150)"><rect x="207" y="63" width="117" height="181" rx="22" fill="#bf732e"/><rect x="207" y="49" width="117" height="40" rx="8" fill="#2e5068"/><path d="M207 112h117v103H207Z" fill="#f9e8b7"/><g fill="#b56930" transform="rotate(35 264 165)"><ellipse cx="264" cy="151" rx="16" ry="21"/><ellipse cx="264" cy="178" rx="18" ry="22"/></g></g></svg></div></section>
-<div class=more><h2>One opener, eight jars</h2>
-<p>I compared how one participant opened eight types of jars by hand and with an OXO jar opener. I wanted to know whether the tool felt easier to use and whether the muscle activity in the participant’s forearms told the same story.</p>
-<p>I compared lid dimensions, materials and textures alongside electromyography (EMG) readings from both forearms. The participant rated effort and comfort on five-point scales and chose a preferred method for each jar.</p>
-<h2>Where the opener helped</h2>
-<p>The participant preferred the opener for yeast, salsa and gelato. For the other five jars, they preferred using their hands. Switching between effort and comfort reveals a difference for marinara. Both methods took the same reported effort, but opening by hand felt more comfortable.</p>
+</style><style>nav{position:relative}
+nav button{display:flex;align-items:center;gap:9px;font:inherit;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer}
+nav button:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+nav button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+nav button:focus-visible{outline:3px solid #a44b31;outline-offset:4px}
+nav button:hover,nav [aria-current],nav button.active{text-decoration:underline;text-underline-offset:5px}
+#project-list{position:absolute;top:calc(100% + 6px);right:0;z-index:5;border:1px solid #bcc5ba;background:#faf9f4;border-radius:14px;padding:7px;box-shadow:0 12px 32px #192e291c;width:min(276px,89vw);max-height:70vh;overflow:auto}
+#project-list a{display:block;padding:11px 13px;border-radius:8px}
+#project-list a:hover,#project-list a:focus-visible,#project-list a[aria-current]{background:#d8e5cf}
+#project-list a:focus-visible{outline-offset:-2px}
+.card span:after{content:none}
+@media(max-width:620px){header{flex-direction:column;gap:8px;padding:16px 0 8px}nav{width:100%;gap:6px;font-size:clamp(14px,4vw,17px)}#project-list{right:50%;transform:translateX(50%)}}
+@media(max-width:400px){nav{font-size:clamp(12px,3.7vw,14px);gap:4px}nav button{gap:5px}nav>a{white-space:nowrap}}
+.resume{display:block;max-width:920px;margin:auto}
+.resume-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:38px 0 24px}
+.resume-heading h1{font-size:clamp(44px,6vw,72px);margin:0}
+.resume-heading a{background:#214c42;color:white;padding:12px 20px;border-radius:30px}
+.resume img{display:block;width:100%;height:auto;border:1px solid #bcc5ba;box-shadow:0 6px 22px #192e2910}
+.resume p a{text-decoration:underline;text-underline-offset:4px}
+</style><header id=top><a href="index.html"><b>Sofia Qureshi</b></a><nav aria-label="Main"><a href="index.html#work">Overview</a><button type="button" aria-controls="project-list" aria-expanded="false" class="active">Projects</button><div id="project-list" hidden><a href="readable.html">Project Readable</a><a href="strideease.html">StrideEase</a><a href="#top" aria-current="page">Jar Usability Study</a><a href="crossing.html">Crossing at Tufts</a><a href="solidworks.html">Hungry Hungry Hippos</a></div><a href="about.html">About Me</a><a href="resume.html">Résumé</a></nav></header>
 <style>
-.ratings{background:#f3efe3;padding:clamp(12px,3vw,30px);border-radius:14px;margin:30px 0}
-.ratings button{font:inherit;border:1px solid #346856;padding:9px 16px;border-radius:22px;background:transparent;color:inherit;cursor:pointer}
-.ratings button[aria-pressed=true]{background:#214c42;color:white}
-.ratings table{width:100%;text-align:left;font-size:clamp(14px,2vw,17px);border-spacing:0 9px}
-.ratings td,.ratings th{width:33%;padding:2px 5px}
-.ratings tbody th{font-weight:400}
-.ratings span{display:block;background:#346856;color:white;border-radius:4px;text-align:center;min-width:18px}
-.ratings td:last-child span{background:#a44b31}
-.ratings #scale,.ratings aside{font-size:15px;margin:15px 0 0}
-</style><div class=ratings><button aria-pressed=true>Effort</button> <button aria-pressed=false>Comfort</button>
-<p id=scale aria-live=polite>Effort from 1 (least) to 5 (most). Lower is easier.</p>
-<table aria-describedby=scale><thead><tr><th>Jar</th><th>By hand</th><th>OXO</th></tr></thead><tbody><tr><th scope=row>Honey</th><td><span data-effort="2" data-comfort="5" style="width:40%">2</span></td><td><span data-effort="3" data-comfort="3" style="width:60%">3</span></td></tr><tr><th scope=row>Peanut butter</th><td><span data-effort="2" data-comfort="3" style="width:40%">2</span></td><td><span data-effort="5" data-comfort="2" style="width:100%">5</span></td></tr><tr><th scope=row>Yeast</th><td><span data-effort="5" data-comfort="1" style="width:100%">5</span></td><td><span data-effort="3" data-comfort="4" style="width:60%">3</span></td></tr><tr><th scope=row>Salsa</th><td><span data-effort="4" data-comfort="2" style="width:80%">4</span></td><td><span data-effort="1" data-comfort="4" style="width:20%">1</span></td></tr><tr><th scope=row>Pizza sauce</th><td><span data-effort="2" data-comfort="4" style="width:40%">2</span></td><td><span data-effort="3" data-comfort="1" style="width:60%">3</span></td></tr><tr><th scope=row>Marinara</th><td><span data-effort="3" data-comfort="2" style="width:60%">3</span></td><td><span data-effort="3" data-comfort="1" style="width:60%">3</span></td></tr><tr><th scope=row>Instant coffee</th><td><span data-effort="1" data-comfort="3" style="width:20%">1</span></td><td><span data-effort="1" data-comfort="3" style="width:20%">1</span></td></tr><tr><th scope=row>Gelato*</th><td><span data-effort="4" data-comfort="1" style="width:80%">4</span></td><td><span data-effort="2" data-comfort="3" style="width:40%">2</span></td></tr></tbody></table><aside>* The gelato trial used an older version of the opener.</aside></div>
+main{display:block}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #1464bf;outline-offset:3px}
+.intro,.story{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:5%;padding:4vw 0}
+h1{font-size:clamp(51px,6vw,86px);margin:14px 0}h2{margin:0 0 14px;font-size:clamp(30px,3vw,43px)}p{margin:0 0 12px}
+.intro i{font:italic clamp(22px,2.25vw,36px) Georgia;letter-spacing:-.03em}
+small{color:#346856;font-size:12px}.rack{background:#f5e0ca;border-radius:20px;padding:24px 3% 18px}
+.rack>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rack h2{font-size:30px;margin:0}.rack p{font-size:15px;margin:0}
+#shelf{display:grid;grid-template-columns:repeat(8,1fr);margin-top:12px}
+.jar{background:none;border:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:end;font-weight:bold;font-size:clamp(12px,1.15vw,16px)}
+.jar svg{width:100%;height:clamp(110px,11vw,155px);margin:0;border-radius:0;transition:transform .18s}
+.jar:after{content:"";order:1;width:101%;height:9px;background:#a76a43;border-top:4px solid #c58c61;box-shadow:0 6px 7px #85431c22}
+.jar span{order:2;display:grid;place-items:center;min-height:3.3em;margin-top:10px;padding:5px 7px;line-height:1.3;border-radius:20px}
+.jar:hover svg,.jar[aria-pressed=true] svg{transform:translateY(-7px)}
+.jar[aria-pressed=true] span,#mode [aria-pressed=true]{background:#204e41;color:white}
+#result{padding:32px 0;display:grid;grid-template-columns:minmax(180px,.72fr) 1.2fr 1.4fr;gap:3%;border-bottom:1px solid #bbc5bc}
+#photo{width:100%;border-radius:14px;aspect-ratio:1;object-fit:cover;object-position:50% 23%}
+#result p,#result a{font-size:16px}#result a{text-decoration:underline;text-underline-offset:3px}
+#result h2{margin-top:8px}
+#physical{font-size:14px;line-height:1.5;margin:7px 0 15px}
+#mode{display:flex;gap:6px}#mode button{border:1px solid #96ab9e;background:transparent;padding:5px 14px;border-radius:24px;font-size:15px}
+.row{display:grid;grid-template-columns:60px 1fr 54px;align-items:center;font-size:14px;gap:6px;font-variant-numeric:tabular-nums}.row b{text-align:right}.row span{background:#e9e6dc;border-radius:6px}.row em{display:block;height:10px;border-radius:6px;background:#346856}.row+.row em{background:#c25b39}
+.label{margin:15px 0 4px;font-size:16px;font-weight:bold}.label span{font-size:13px;font-weight:400}
+#result .hint{font-size:14px;color:#465c53;margin-top:10px}
+.story{align-items:start;grid-template-columns:1fr 1fr;gap:7%}.story h2{margin-top:12px}
+@media(max-width:960px){#shelf{grid-template-columns:repeat(4,1fr);row-gap:12px}#result{grid-template-columns:1fr 1.5fr;gap:22px}#result>div:last-child{grid-column:1/-1}.intro,.story{grid-template-columns:1fr;gap:22px;padding:34px 0}.rack>div:first-child{display:block}.rack p{margin-top:8px}}
+@media(max-width:600px){#result{display:flex;flex-direction:column}#result>div:first-child{order:3}#photo{max-width:230px}.jar span{padding:5px 2px;min-height:40px;display:grid;place-items:center;width:100%}.jar svg{height:88px}.rack{padding:18px 9px}.rack h2{font-size:25px}.rack p{font-size:14px}#result{padding:20px 0}footer{flex-wrap:wrap}.jar{font-size:12px}.intro small{letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.jar svg{transition:none}}
+.method{border-top:1px solid #bbc5bc;display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:4%;padding:clamp(28px,4vw,58px) 0}
+.method h2{margin:12px 0 16px}
+.method p{font-size:clamp(16px,1.34vw,18px)}
+.method figure{margin:0;min-width:0}
+.method video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #c8cfc3;border-radius:16px;background:#faf9f4}
+.method figcaption{margin-top:10px;font-size:14px;color:#405d52;line-height:1.4}
+@media(max-width:900px){.method{grid-template-columns:1fr;gap:12px}}
+
+.findings{padding:clamp(32px,4vw,60px) 0;border-bottom:1px solid #bbc5bc}
+.findings h2{margin:10px 0 20px}
+.findings h3{font-size:clamp(26px,2.3vw,34px);line-height:1.1;letter-spacing:-.035em}
+.findings p{font-size:16px;line-height:1.5}
+.prefkey{display:flex;justify-content:space-between;font-weight:bold;gap:8px;font-size:16px}
+.split8{display:flex;gap:5px;margin:9px 0 12px}
+.split8 span{flex:1;height:18px;border-radius:4px;background:#306550}
+.split8 .tool,.peak .tool{background:#b14c2f}
+.findings .caption{font-size:14px;color:#455c53}
+.charts{display:grid;grid-template-columns:1.32fr 1fr;gap:4%;margin-top:32px;align-items:start}
+.charts fieldset{min-width:0;padding:0;border:none;margin:0}
+.charts legend{padding:0;font:normal clamp(26px,2.3vw,34px)/1.1 Georgia;letter-spacing:-.035em;margin:0 0 16px}
+.charts input{position:absolute;opacity:0;width:1px;height:1px}
+.charts label{display:inline-block;padding:6px 18px;border:1px solid #96ab9e;border-radius:24px;font-size:15px;cursor:pointer;margin-right:5px}
+.charts input:checked+label{background:#204e41;color:white;border-color:#204e41}
+.charts input:focus-visible+label{outline:3px solid #1464bf;outline-offset:3px}
+.comparison{display:none;font-variant-numeric:tabular-nums}
+#view-effort:checked~.effort,#view-comfort:checked~.comfort{display:block}
+.comparison p{margin:14px 0}
+.change{display:grid;grid-template-columns:132px 1fr 68px;align-items:center;gap:8px;line-height:1.25;font-size:15px;min-height:37px}
+.change strong{text-align:right;font-size:14px}
+.axishead{color:#415e53;font-size:13px;font-weight:bold}
+.axishead span{display:flex;justify-content:space-between;gap:6px}
+.axishead strong{font-size:12px}
+.track{position:relative;display:block;height:100%;background:linear-gradient(90deg,transparent calc(50% - 1px),#97ac9e calc(50% - 1px),#97ac9e calc(50% + 1px),transparent calc(50% + 1px))}
+.track b{position:absolute;top:calc(50% - 6px);height:12px;border-radius:4px;background:#306550}
+.track .worse{background:#b14c2f}
+.track .equal{width:10px;border-radius:50%;height:10px;top:calc(50% - 5px);left:calc(50% - 5px);background:#617168}
+.chartnote{padding:clamp(18px,2.4vw,34px);background:#f3efe3;border-radius:18px}
+.chartnote h3{margin:12px 0 18px}
+.peak{display:grid;grid-template-columns:68px 1fr 59px;align-items:center;gap:8px;font-size:15px;margin:8px 0;font-variant-numeric:tabular-nums}
+.peak strong{text-align:right}
+.peak span{height:13px;border-radius:4px;background:#306550}
+.chartnote h4{font-size:16px;margin:20px 0 10px}
+.chartnote p:last-child{margin:20px 0 0}
+@media(max-width:960px){.charts{grid-template-columns:1fr;gap:24px}.change{grid-template-columns:120px 1fr 66px}}
+@media(max-width:560px){.change{grid-template-columns:92px 1fr 54px;font-size:13px;gap:4px}.change strong{font-size:12px}.axishead,.axishead strong{font-size:11px}.prefkey{font-size:14px}.peak{grid-template-columns:62px 1fr 52px;font-size:14px}}
+</style>
+<main>
+<div class="intro"><div><small>Ergonomics · Individual lab · Two days</small><h1>Jar Usability Study</h1><i>When does a jar opener make things harder?</i></div>
+<div><p>I wanted to know whether using an OXO jar opener felt easier and whether the muscle activity in both arms told the same story.</p><p>The participant <b>preferred opening five of the eight jars by hand.</b> What made the other three different?</p></div></div>
+<section class="method" aria-labelledby="method-heading">
+<div><small>Methodology</small><h2 id="method-heading">How I tested the opener</h2>
+<p>I asked one participant to open eight jars by hand and with the OXO opener. For each jar, they rated effort and comfort on five-point scales and chose their preferred method.</p>
+<p>I used electromyography (EMG) to record muscle activity in both forearms as one hand held the jar steady and the other turned the lid. I compared the peak and average readings with the participant’s ratings.</p></div>
+<figure><video controls muted playsinline preload="metadata" aria-label="Jar opening trials with forearm sensors, by hand and with the OXO opener" aria-describedby="clip-caption" poster="jar/poster.jpg"><source type="video/mp4" src="jar/study.mp4"></video>
+<figcaption id="clip-caption">17 seconds · Silent video · The honey trial shows the sensors. Effort stayed at 3 out of 5 for marinara and fell from 4 to 1 for salsa with the opener.</figcaption></figure>
+</section>
+<div class="rack"><div><h2>Pick a jar</h2><p>Compare effort, comfort and muscle activity for each jar.</p></div><div id="shelf" role="group" aria-label="Choose a jar"></div></div>
+<div id="result">
+<div><img id="photo" alt=""><div id="physical"></div></div>
+<div><div aria-live="polite" aria-atomic="true"><small id="choice"></small><h2 id="name"></h2><p id="note"></p></div><div id="ratings"></div><p class="hint">The participant rated each trial from 1 (low) to 5 (high).</p></div>
+<div><small>Forearm muscle activity</small><p class="hint">Electromyography (EMG) measures electrical activity in muscles. Compare the highest reading or the average during each trial.</p>
+<div id="mode" role="group" aria-label="EMG measurement"><button aria-pressed="true">Peak</button><button aria-pressed="false">Mean</button></div>
+<div id="emg" aria-live="polite"></div><p class="hint">Values in millivolts (mV). The scale adjusts to the selected jar and measurement.</p></div>
+</div>
+<section class="findings" aria-labelledby="finding-title">
+<small>Key findings</small><h2 id="finding-title">When did the opener help?</h2>
+<div class="prefkey"><span>By hand · 5 jars</span><span>OXO · 3 jars</span></div>
+<div class="split8" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="tool"></span><span class="tool"></span><span class="tool"></span></div>
+<p>The participant preferred the opener for salsa, yeast and gelato. She preferred opening the other five jars by hand.</p>
+<div class="charts"><fieldset><legend>How did each jar feel to open?</legend>
+<input type="radio" name="rating" id="view-effort" checked><label for="view-effort">Effort</label>
+<input type="radio" name="rating" id="view-comfort"><label for="view-comfort">Comfort</label><div class="comparison effort"><p>With the opener, her effort rating fell three points for salsa and rose three points for peanut butter.</p><div class="change axishead"><b>Jar</b><span><b>Easier</b><b>Harder</b></span><strong>Hand →<br>OXO</strong></div><div class="change"><span>Salsa</span><span class="track" aria-hidden="true"><b class="better" style="right:50%;width:37.5%"></b></span><strong>4 → 1</strong></div><div class="change"><span>Yeast</span><span class="track" aria-hidden="true"><b class="better" style="right:50%;width:25.0%"></b></span><strong>5 → 3</strong></div><div class="change"><span>Gelato*</span><span class="track" aria-hidden="true"><b class="better" style="right:50%;width:25.0%"></b></span><strong>4 → 2</strong></div><div class="change"><span>Instant Coffee</span><span class="track" aria-hidden="true"><b class="equal"></b></span><strong>1 → 1</strong></div><div class="change"><span>Marinara</span><span class="track" aria-hidden="true"><b class="equal"></b></span><strong>3 → 3</strong></div><div class="change"><span>Honey</span><span class="track" aria-hidden="true"><b class="worse" style="left:50%;width:12.5%"></b></span><strong>2 → 3</strong></div><div class="change"><span>Pizza Sauce</span><span class="track" aria-hidden="true"><b class="worse" style="left:50%;width:12.5%"></b></span><strong>2 → 3</strong></div><div class="change"><span>Peanut Butter</span><span class="track" aria-hidden="true"><b class="worse" style="left:50%;width:37.5%"></b></span><strong>2 → 5</strong></div><p class="caption">Bar length shows the change on a 1–5 scale. A dot means the rating stayed the same.</p></div><div class="comparison comfort"><p>With the opener, her comfort rating rose from 1 to 4 for yeast and fell from 4 to 1 for pizza sauce.</p><div class="change axishead"><b>Jar</b><span><b>Better</b><b>Worse</b></span><strong>Hand →<br>OXO</strong></div><div class="change"><span>Salsa</span><span class="track" aria-hidden="true"><b class="better" style="right:50%;width:25.0%"></b></span><strong>2 → 4</strong></div><div class="change"><span>Yeast</span><span class="track" aria-hidden="true"><b class="better" style="right:50%;width:37.5%"></b></span><strong>1 → 4</strong></div><div class="change"><span>Gelato*</span><span class="track" aria-hidden="true"><b class="better" style="right:50%;width:25.0%"></b></span><strong>1 → 3</strong></div><div class="change"><span>Instant Coffee</span><span class="track" aria-hidden="true"><b class="equal"></b></span><strong>3 → 3</strong></div><div class="change"><span>Marinara</span><span class="track" aria-hidden="true"><b class="worse" style="left:50%;width:12.5%"></b></span><strong>2 → 1</strong></div><div class="change"><span>Honey</span><span class="track" aria-hidden="true"><b class="worse" style="left:50%;width:25.0%"></b></span><strong>5 → 3</strong></div><div class="change"><span>Pizza Sauce</span><span class="track" aria-hidden="true"><b class="worse" style="left:50%;width:37.5%"></b></span><strong>4 → 1</strong></div><div class="change"><span>Peanut Butter</span><span class="track" aria-hidden="true"><b class="worse" style="left:50%;width:12.5%"></b></span><strong>3 → 2</strong></div><p class="caption">Bar length shows the change on a 1–5 scale. A dot means the rating stayed the same.</p></div><p class="caption">* The gelato trial used an older OXO model.</p></fieldset>
+<div class="chartnote"><small>Pizza sauce trial</small>
+<h3>Muscle activity fell in one arm, but so did comfort</h3>
+<p>Peak activity in the finger flexors of the arm holding the jar steady fell by about 80% with the opener.</p><h4>Peak EMG in the stabilizing arm (mV)</h4><div class="peak">By hand<span class="hand" style="width:83.65%"></span><strong>1.673</strong></div><div class="peak">OXO<span class="tool" style="width:16.900000000000002%"></span><strong>0.338</strong></div><h4>Comfort rating (out of 5)</h4><div class="peak">By hand<span class="hand" style="width:80.0%"></span><strong>4</strong></div><div class="peak">OXO<span class="tool" style="width:20.0%"></span><strong>1</strong></div><p>In the turning arm, peak activity in the muscles that straighten the fingers actually rose. Looking at both arms helped me understand why a single reading couldn’t tell me how the task felt.</p></div></div></section>
+<div class="story"><div><small>What I learned</small><h2>Before the first turn</h2>
+<p>What surprised me most was how often she preferred opening jars by hand, especially after I saw how much the opener helped with the salsa jar.</p>
+<p>She told me she had to hold the opener in place just to get started. I’d been focused on how much effort it took to turn the lid. I hadn’t given nearly as much thought to what she had to do before she could even turn it.</p></div>
+<div><small>What I’d test next</small><h2>Would she still choose to open the tenth jar by hand?</h2>
+<p>Growing up in the Boston area, I got to know Italian families who gather once a year to make gallons of pasta sauce. That tradition got me wondering who opens the most jars in a day and whether tired hands might change which method someone prefers.</p>
+<p>I’d start by asking people from a range of backgrounds about their cooking routines. Then I’d recruit a larger group to open a series of jars by hand and another with the OXO, alternating which method people try first. I’d track how tired their hands feel and whether their preference changes as they go.</p>
+<p>If the people I interview often use jars with lids too wide for the OXO, I’d also test an opener with a wider grip.</p></div></div></main>
 <script>
-const options=document.querySelectorAll('.ratings button');
-options.forEach((btn,i)=>btn.onclick=()=>{
- options.forEach(b=>b.setAttribute('aria-pressed',b===btn));
- document.getElementById('scale').textContent=i?'Comfort from 1 (least) to 5 (most). Higher is more comfortable.':'Effort from 1 (least) to 5 (most). Lower is easier.';
- document.querySelectorAll('.ratings span').forEach(bar=>{
- const value=bar.dataset[i?'comfort':'effort'];bar.textContent=value;bar.style.width=(20*value)+'%';
- });
+const trigger = document.querySelector('nav button');
+const list = document.getElementById('project-list');
+function toggleProjects(open) {
+  trigger.setAttribute('aria-expanded', String(open));
+  list.hidden = !open;
+}
+trigger.addEventListener('click', () => toggleProjects(list.hidden));
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape' && !list.hidden) {
+    toggleProjects(false);
+    trigger.focus();
+  }
 });
+function dismiss(event) {
+  if (!trigger.contains(event.target) && !list.contains(event.target)) toggleProjects(false);
+}
+document.addEventListener('click', dismiss);
+document.addEventListener('focusin', dismiss);
+list.addEventListener('click', () => toggleProjects(false));
+window.addEventListener('pageshow', () => toggleProjects(false));
+
+const jars=[{"name":"Honey","measure":["5.5","3.125 (widest part)","0.375","1.875","Metal","Mixture of smooth and grooves"],"ratings":[2,3,5,3],"pref":"Hand","muscles":[0.197,0.015,0.144,0.191,0.018,0.171,0.488,0.013,0.123,0.329,0.033,0.597,0.287,0.031,0.559,0.282,0.014,0.252]},{"name":"Peanut Butter","measure":["4.75","2.75","1.75","2.75","Plastic","Smooth top, grooves on the side"],"ratings":[2,5,3,2],"pref":"Hand","muscles":[0.258,0.019,0.22,0.268,0.029,0.324,0.279,0.033,0.369,1.066,0.052,1.341,0.616,0.045,1.161,0.392,0.021,0.551]},{"name":"Yeast","measure":["3.25","2.625","0.5","2.5","Metal","Mixture of smooth and grooves on the top rim"],"ratings":[5,3,1,4],"pref":"OXO","muscles":[0.554,0.044,0.783,0.28,0.03,0.455,0.429,0.04,0.566,0.451,0.034,0.513,0.344,0.032,0.474,0.369,0.021,0.321]},{"name":"Salsa","measure":["4.125","3.25","0.375","3.25","Metal","Smooth"],"ratings":[4,1,2,4],"pref":"OXO","muscles":[0.625,0.047,0.886,0.388,0.046,0.862,0.497,0.058,1.085,0.27,0.019,0.272,0.23,0.023,0.319,0.361,0.012,0.171]},{"name":"Pizza Sauce","measure":["5.25","2.75","0.375","2.5","Metal","Smooth"],"ratings":[2,3,4,1],"pref":"Hand","muscles":[0.824,0.041,0.312,0.32,0.027,0.21,1.673,0.107,0.832,0.523,0.03,0.428,0.385,0.033,0.475,0.338,0.015,0.217]},{"name":"Marinara Sauce","measure":["6.5","3.25","0.375","2.5","Metal","Smooth"],"ratings":[3,3,2,1],"pref":"Hand","muscles":[0.593,0.049,0.394,0.273,0.028,0.224,1.105,0.089,0.709,0.546,0.033,0.477,0.29,0.031,0.454,0.358,0.014,0.204]},{"name":"Instant Coffee","measure":["6","2.25","1","2.375","Plastic","Smooth"],"ratings":[1,1,3,3],"pref":"Hand","muscles":[0.217,0.018,0.119,0.33,0.012,0.083,0.215,0.012,0.081,0.267,0.025,0.305,0.368,0.019,0.241,0.216,0.008,0.102]},{"name":"Talenti Gelato","measure":["4","3.25","0.625","3.5","Plastic","Grooves"],"ratings":[4,2,1,3],"pref":"OXO - older version","muscles":[1.015,0.065,2.021,0.32,0.044,1.384,0.953,0.059,1.843,0.318,0.035,0.772,0.284,0.033,0.723,0.221,0.012,0.271]}]
+const photos=["jar/honey.jpg", "jar/peanut-butter.jpg", "jar/yeast.jpg", "jar/salsa.jpg", "jar/pizza-sauce.jpg", "jar/marinara.jpg", "jar/coffee.jpg", "jar/gelato.jpg"]
+const $=id=>document.getElementById(id)
+const art=[
+[63,108,43,10,'#da8e19','#72552e','#ffd16b','HONEY','◆'],
+[62,94,62,24,'#b87139','#50312a','#fff1c9','PB','●'],
+[56,64,52,11,'#573520','#ddaf29','#f6d455','YEAST','✳'],
+[77,82,73,9,'#a83823','#214c40','#fff3d0','SALSA','●'],
+[59,104,53,9,'#ba4928','#bc9442','#fff4d8','PIZZA','▲'],
+[70,129,52,9,'#a63520','#c49b49','#ffe4bd','SAUCE','✦'],
+[51,119,51,24,'#543323','#1c302e','#183d5c','COFFEE','☕'],
+[76,79,78,15,'#d9b993','#422a20','#f9edcf','GELATO','✳']]
+const notes=[
+'The opener reduced peak activity in the arm holding the jar steady. The turning arm worked harder on both measures, and the participant reported more effort.',
+'The participant rated this the hardest jar to open with the OXO. Peak activity in the turning arm’s finger flexors more than quadrupled.',
+'This was the hardest jar to open by hand. Comfort rose from 1 to 4 with the opener, even as the turning arm’s extensor activity increased.',
+'With the opener, effort fell from 4 to 1. All three muscles showed lower peak and average activity, and the participant found the opener more comfortable.',
+'The opener reduced peak activity in the stabilizing arm by about 80%. Even so, comfort dropped from 4 to 1.',
+'The participant rated both methods equally effortful. Holding the jar steady took less muscle activity with the opener, but opening by hand felt more comfortable.',
+'The participant described pulling up more than twisting. Effort and comfort were identical across methods, yet they still preferred opening by hand.',
+'This trial used an older OXO model. The participant mentioned the cold container when opening by hand. All three muscles showed lower activity with this opener.']
+let selected=3,mode=0
+jars.forEach((j,i)=>{
+const [w,h,l,c,fill,lid,paper,title,symbol]=art[i],x=50-w/2,y=145-h,t=y+c,H=h-c
+const b=document.createElement('button')
+b.className='jar'
+b.innerHTML=`<svg viewBox="0 0 100 148" aria-hidden="true"><ellipse cx="50" cy="144" rx="${w*.54}" ry="4" fill="#824825" opacity=".18"/><path fill="${fill}" d="M${50-l*.42} ${t-4} Q${50-l*.42} ${t+4} ${x+5} ${t+9} Q${x} ${t+13} ${x} ${t+20} V136 q0 9 10 9 h${w-20} q10 0 10 -9 V${t+20} Q${100-x} ${t+13} ${95-x} ${t+9} Q${50+l*.42} ${t+4} ${50+l*.42} ${t-4}Z"/>
+<rect x="${50-l/2}" y="${y}" width="${l}" height="${c}" rx="3" fill="${lid}"/><path d="M${53-l/2} ${y+3}h${l-6}" stroke="#fff" opacity=".35" stroke-width="2"/>
+<rect x="${x}" y="${t+H*.29}" width="${w}" height="${H*.54}" fill="${paper}"/>
+<g text-anchor="middle" fill="${i===6?'#ffde9b':'#263f33'}"><text x="50" y="${t+H*.54}" font-size="15">${symbol}</text><text x="50" y="${t+H*.54+12}" font-family="Georgia" font-weight="bold" font-size="${i===1?13:9}">${title}</text></g><rect x="${x+4}" y="${t+15}" width="4" height="${H-22}" rx="2" fill="white" opacity=".23"/></svg><span>${j.name.replace('Talenti ','').replace('Marinara Sauce','Marinara')}</span>`
+b.onclick=()=>{selected=i;render()};$('shelf').append(b)
+})
+function pair(label,a,b,max,prec=0){
+return '<div class="label">'+label+'</div>'+[a,b].map((n,k)=>`<div class="row">${k?'OXO':'By hand'}<span><em style="width:${100*n/max}%"></em></span><b>${n.toFixed(prec)}</b></div>`).join('')
+}
+function render(){
+const j=jars[selected],m=j.muscles,r=j.ratings,[h,w,l,d,mat,texture]=j.measure
+Array.from($('shelf').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
+$('photo').src=photos[selected];$('photo').alt=j.name+' jar used in the lab'
+$('physical').innerHTML='<b>Jar</b> '+h+'″ tall × '+parseFloat(w)+'″ wide<br><b>Lid</b> '+d+'″ across × '+l+'″ high<br>'+mat+' · '+texture
+$('choice').textContent='Preferred method · '+(j.pref==='Hand'?'By hand':j.pref)
+$('name').textContent=j.name;$('note').textContent=notes[selected]
+$('ratings').innerHTML=pair('Effort <span> · lower is easier</span>',r[0],r[1],5)+pair('Comfort <span> · higher is better</span>',r[2],r[3],5)
+const max=Math.max(...m.filter((v,i)=>i%3===mode))
+$('emg').innerHTML=['Turning arm · finger flexors','Turning arm · finger extensors','Stabilizing arm · finger flexors'].map((title,i)=>pair(title,m[i*3+mode],m[9+i*3+mode],max,3)).join('')
+Array.from($('mode').children).forEach((b,i)=>{b.setAttribute('aria-pressed',mode===i);b.onclick=()=>{mode=i;render()}})
+}
+render()
 </script>
-<h2>Salsa and peanut butter</h2>
-<p>For salsa, effort dropped from <b>4 to 1</b> with the opener. Peak activity in the dominant forearm’s finger flexors also fell by about 57%. For peanut butter, effort rose from <b>2 to 5</b>, and peak activity in those same muscles was more than four times as high with the opener.</p>
-<h2>Getting a grip before turning</h2>
-<p>The participant had to hold the opener in place while starting the turn. They described a frustrating learning curve, and the lid sometimes stayed on the jar. That made me curious about the effort involved before the lid even starts moving.</p>
-<p>With one participant, I can’t say which opener would work best for everyone. I’d next test a version that locks onto the lid and measure how often people have to reposition it before turning.</p></div><footer><a href="index.html#work">All projects</a><a href="mailto:sofia.qureshi@tufts.edu">sofia.qureshi@tufts.edu</a><a href="https://www.linkedin.com/in/sofiasqureshi/">LinkedIn</a></footer></html>
+<footer><a href="index.html#work">All projects</a><a href="mailto:sofia.qureshi@tufts.edu">sofia.qureshi@tufts.edu</a><a href="https://www.linkedin.com/in/sofiasqureshi/">LinkedIn</a></footer></html>
