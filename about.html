@@ -19,27 +19,50 @@ h2{font-size:clamp(38px,4.2vw,58px);margin:0 0 28px}
 #again{background:transparent;color:#214c42;padding:10px 0;border:0;text-decoration:underline;cursor:pointer;font:inherit}
 .quiz h2{margin:0}.quiz p{max-width:none}.quiz #answer{margin-bottom:0}
 @media(max-width:800px){.stories,.choices{grid-template-columns:1fr;gap:20px}.choices button{flex-direction:row;gap:15px;font-size:21px;text-align:left;padding:4px 14px}.choices svg{width:30%;height:100px;flex:none;margin:0}.bio img{aspect-ratio:4/5}}
+</style><style>
+.snapshots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 26px}
+.snapshots img{border-radius:13px;width:100%;aspect-ratio:1;object-fit:cover;min-width:0}
+.snapshots.single{grid-template-columns:1fr}.snapshots.single img{aspect-ratio:2.05;object-position:center 46%}
+.choices img,.choices b{display:none}
+.choices.reveal svg{display:none}
+.choices.reveal img{display:block;margin:14px 0;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.choices.reveal b{display:block;font:700 13px Arial;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.choices.reveal button{cursor:default}
+.choices.reveal button[aria-pressed=true]{outline:3px solid #214c42}
+.choices.reveal button:not([aria-pressed=true]):hover{outline:none}
+@media(max-width:800px){.choices.reveal img{width:32%;margin:10px 0}.choices.reveal button{display:grid;grid-template-columns:32% 1fr;gap:6px 15px}.choices.reveal button img{width:100%;grid-row:1/3}.choices.reveal b{align-self:end;margin:0}.choices.reveal span{align-self:start}}
 </style><header id=top><a href="index.html"><b>Sofia Qureshi</b></a><nav aria-label="Main"><a href="index.html#work">Overview</a><button type="button" aria-controls="project-list" aria-expanded="false">Projects</button><div id="project-list" hidden><a href="readable.html">Project Readable</a><a href="strideease.html">StrideEase</a><a href="jar-study.html">Jar Usability Study</a><a href="crossing.html">Crossing at Tufts</a><a href="solidworks.html">Hungry Hungry Hippos</a></div><a href="about.html" aria-current="page">About Me</a><a href="resume.html">Résumé</a></nav></header><section class=bio><img src="sofia.jpg" alt="Sofia Qureshi outdoors on a sunny day"><div><h1>About Me</h1>
 <p>When I started college, I wasn't entirely sure what I wanted to study. I initially considered Anthropology because of my interest in human behavior and my love of history. I've always been curious about how people think and why they do the things they do, which eventually led me to Engineering Psychology at Tufts University, where I'm currently a senior.</p>
 <p>My interest in aging and accessibility stems largely from my relationship with my grandparents. I was very close with them growing up, and it was difficult to watch them struggle with things that once came easily to them. I also worked at a senior center throughout high school, where I particularly enjoyed getting to know the older adults and hearing about their life experiences.</p>
 <p>One of my favorite aspects of human factors engineering is learning about the reasoning behind everyday behaviors and finding ways to apply that knowledge to design. I enjoy listening to people, asking questions, and understanding their individual experiences. In the future, I'd love to design assistive equipment for older adults and work directly with the people I'm designing for.</p><div class=links><a href="index.html#work">Explore my work</a><a href="mailto:sofia.qureshi@tufts.edu">Email me</a><a href="https://www.linkedin.com/in/sofiasqureshi/">LinkedIn</a></div></div></section><section class="outside"><h2>Beyond Engineering</h2>
-<div class="stories"><article><h3>A year abroad</h3>
+<div class="stories"><article><h3>A year abroad</h3><div class="snapshots"><img loading="lazy" src="photos/paris.jpg" alt="A rainbow beside the Eiffel Tower over the rooftops of Paris"><img loading="lazy" src="photos/london.jpg" alt="Sofia in front of Big Ben in London"></div>
 <p>I spent my entire junior year studying abroad, spending the fall semester in Paris and the spring semester in London. I got to explore new places, improve my French, expand my vocabulary of British slang, and meet people from all over the world. Studying abroad had been a personal goal of mine, and getting to accomplish it was one of the most rewarding experiences of my time at Tufts.</p></article>
-<article><h3>From fan to faculty</h3>
+<article><h3>From fan to faculty</h3><div class="snapshots single"><img loading="lazy" src="photos/buff.jpg" alt="Orange Tufts Survivor buff"></div>
 <p>Anyone who knows me knows how much I love <em>Survivor</em>. So much so that I decided to turn it into a college course.</p>
-<p>Through the Tufts Experimental College, I developed <em>The Psychology of Survivor</em>, a course that explores human behavior, decision-making, social dynamics, and the psychological effects of competition through the lens of the reality television show. I'll be teaching the course in Spring 2027.</p></article></div></section><section class="quiz" hidden><h2>Two truths and a lie</h2><p>Which one do you think I made up?</p>
+<p>Through the Tufts Experimental College, I developed <em>The Psychology of Survivor</em>, a course that explores human behavior, decision-making, social dynamics, and the psychological effects of competition through the lens of the reality television show. I'll be teaching the course in Spring 2027.</p></article></div></section><section class="quiz" hidden><h2>Two truths and a lie</h2><p id="answer" role="status">Which one do you think I made up?</p>
 <div class="choices">
-<button style="background:#d8e5cf" aria-pressed="false"><svg viewBox="0 0 260 155" aria-hidden="true"><g transform="rotate(-28 130 78)"><rect x="27" y="68" width="206" height="21" rx="6" fill="#245549"/><path stroke="#f9f3dc" stroke-width="3" d="M37 71H227M85 69V88M195 69V88M222 69V88"/><ellipse cx="55" cy="79" rx="12" ry="8" fill="#f3c375"/><ellipse cx="55" cy="79" rx="6" ry="4" fill="#192e29"/><path stroke="#e2a657" stroke-width="4" d="M98 91H212"/><g fill="#fff8de" stroke="#245549" stroke-width="2"><circle cx="105" cy="84" r="7"/><circle cx="122" cy="84" r="7"/><circle cx="139" cy="84" r="7"/><circle cx="162" cy="84" r="7"/><circle cx="179" cy="84" r="7"/><circle cx="196" cy="84" r="7"/><circle cx="213" cy="84" r="7"/></g></g></svg>I play the flute.</button>
-<button style="background:#d4e1ef" aria-pressed="false"><svg viewBox="0 0 260 155" aria-hidden="true"><circle cx="168" cy="62" r="33" fill="#f6b862"/><path d="M25 126V88H52V61H83V126M170 126V77H195V99H222V126" fill="#698ba3"/><path d="M130 15V48" stroke="#214c42" stroke-width="4"/><path d="M96 126V72H107V51H117V36H143V51H153V72H164V126" fill="#214c42"/><path d="M116 63V117M130 48V117M144 63V117" stroke="#fff2c8" stroke-width="5"/><path d="M18 126H235" stroke="#214c42" stroke-width="6" stroke-linecap="round"/></svg>I am from New York City.</button>
-<button style="background:#f4d7be" aria-pressed="false"><svg viewBox="0 0 260 155" aria-hidden="true"><g transform="rotate(9 130 60)"><path d="M76 -20V109M184 -20V109" stroke="#275147" stroke-width="5"/><path d="M63 109H197" stroke="#a44028" stroke-width="13" stroke-linecap="round"/><path d="M76 94V114M184 94V114" stroke="#e19949" stroke-width="12"/></g><path fill="#b4492e" d="M130 29l7 16 18 1-14 12 5 18-16-10-16 10 5-18-14-12 18-1Z"/></svg>I was a trapeze artist as a child.</button>
-</div><p id="answer" role="status"></p><button id="again" hidden>Play again</button></section>
+<button style="background:#d8e5cf" aria-pressed="false"><svg viewBox="0 0 260 155" aria-hidden="true"><g transform="rotate(-28 130 78)"><rect x="27" y="68" width="206" height="21" rx="6" fill="#245549"/><path stroke="#f9f3dc" stroke-width="3" d="M37 71H227M85 69V88M195 69V88M222 69V88"/><ellipse cx="55" cy="79" rx="12" ry="8" fill="#f3c375"/><ellipse cx="55" cy="79" rx="6" ry="4" fill="#192e29"/><path stroke="#e2a657" stroke-width="4" d="M98 91H212"/><g fill="#fff8de" stroke="#245549" stroke-width="2"><circle cx="105" cy="84" r="7"/><circle cx="122" cy="84" r="7"/><circle cx="139" cy="84" r="7"/><circle cx="162" cy="84" r="7"/><circle cx="179" cy="84" r="7"/><circle cx="196" cy="84" r="7"/><circle cx="213" cy="84" r="7"/></g></g></svg><img src="photos/flute.jpg" alt="Sofia holding her flute and a rose"><b>True</b><span>I play the flute.</span></button>
+<button style="background:#d4e1ef" aria-pressed="false"><svg viewBox="0 0 260 155" aria-hidden="true"><circle cx="165" cy="57" r="34" fill="#f6b862"/><path d="M18 106Q58 83 99 101T177 103T242 101Q204 151 107 132T18 106" fill="#387c83"/><g transform="rotate(32 130 77)"><path d="M130 7Q166 49 147 138L130 131L113 138Q94 49 130 7" fill="#fff9e9" stroke="#1c5356" stroke-width="3"/><path d="M130 12V130" stroke="#af492b" stroke-width="5"/><path d="M109 73H151M109 84H151" stroke="#af492b" stroke-width="6"/></g><path d="M44 118Q79 101 115 118T213 117" fill="none" stroke="#faf9f4" stroke-width="6" stroke-linecap="round"/></svg><img src="photos/surf.jpg" alt="Sofia carrying a surfboard on the beach in Portugal"><b>The lie</b><span>I’m a surfer.</span></button>
+<button style="background:#f4d7be" aria-pressed="false"><svg viewBox="0 0 260 155" aria-hidden="true"><g transform="rotate(9 130 60)"><path d="M76 -20V109M184 -20V109" stroke="#275147" stroke-width="5"/><path d="M63 109H197" stroke="#a44028" stroke-width="13" stroke-linecap="round"/><path d="M76 94V114M184 94V114" stroke="#e19949" stroke-width="12"/></g><path fill="#b4492e" d="M130 29l7 16 18 1-14 12 5 18-16-10-16 10 5-18-14-12 18-1Z"/></svg><img src="photos/trapeze.jpg" alt="Sofia on a trapeze as a child"><b>True</b><span>I was a trapeze artist as a child.</span></button>
+</div><button id="again" hidden>Play again</button></section>
 <script>
 const quiz=document.querySelector('.quiz'),choices=quiz.querySelector('.choices'),cards=[...choices.children],answer=document.getElementById('answer'),again=document.getElementById('again');
 quiz.hidden=false;
+const promptText=answer.textContent;
 cards.forEach((card,i)=>card.onclick=()=>{
- cards.forEach(c=>c.setAttribute('aria-pressed',String(c===card)));
- answer.textContent=['That one’s true! I play the flute. Try again.','You got it! I’m from the Boston area. I play the flute and I really was a trapeze artist as a child. These days, I also enjoy baking and acting.','Believe it or not, that one’s true! Try again.'][i];
- again.hidden=i!==1;
+ if(choices.classList.contains('reveal'))return;
+ cards.forEach(c=>{c.setAttribute('aria-pressed',String(c===card));c.setAttribute('aria-disabled','true')});
+ const lead=['That one’s true! I play the flute.','You got it! “I’m a surfer” is the lie.','That one’s true! I really was a trapeze artist as a child.'][i];
+ answer.textContent=lead+' I took one surf lesson in Portugal, so I wouldn’t call myself a surfer.';
+ choices.classList.add('reveal');
+ again.hidden=false;
 });
-again.onclick=()=>{cards.forEach(c=>c.setAttribute('aria-pressed','false'));choices.append(choices.firstElementChild);answer.textContent='';again.hidden=true;choices.firstElementChild.focus()};
+again.onclick=()=>{
+ cards.forEach(c=>{c.setAttribute('aria-pressed','false');c.removeAttribute('aria-disabled')});
+ choices.classList.remove('reveal');
+ choices.append(choices.firstElementChild);
+ answer.textContent=promptText;
+ again.hidden=true;
+ choices.firstElementChild.focus();
+};
 </script><footer><a href="index.html#work">All projects</a><a href="mailto:sofia.qureshi@tufts.edu">sofia.qureshi@tufts.edu</a><a href="https://www.linkedin.com/in/sofiasqureshi/">LinkedIn</a></footer></html>
